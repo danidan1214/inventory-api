@@ -1,0 +1,7 @@
+/.bundle
+/log/*
+/tmp/*
+/storage/*
+.env
+.env.local
+coverage/
