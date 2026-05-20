@@ -18,9 +18,9 @@ class StockMovement < ApplicationRecord
 
   def outbound_has_available_stock
     available = StockItem.find_by(product: product, warehouse: warehouse)&.quantity.to_i
-    if available + quantity.abs > available * 2 || available < quantity.abs
-      errors.add(:quantity, "exceeds available stock (#{available})")
-    end
+    return if available >= quantity.abs
+
+    errors.add(:quantity, "exceeds available stock (#{available})")
   end
 
   def apply_to_stock
@@ -28,6 +28,11 @@ class StockMovement < ApplicationRecord
       record.quantity = 0
     end
     delta = outbound? ? -quantity.abs : quantity
-    item.update!(quantity: item.quantity + delta)
+    new_quantity = item.quantity + delta
+    if new_quantity.negative?
+      errors.add(:quantity, "would make stock negative")
+      raise ActiveRecord::RecordInvalid, self
+    end
+    item.update!(quantity: new_quantity)
   end
 end
