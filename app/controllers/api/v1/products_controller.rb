@@ -6,7 +6,8 @@ module Api
           scope: Product.includes(:category, :supplier),
           params: params
         ).call
-        render json: paginate(products).map { |p| ProductSerializer.new(p).as_json }
+        page = paginate(products)
+        render json: page.map { |p| ProductSerializer.new(p).as_json }
       end
 
       def show
@@ -17,6 +18,7 @@ module Api
       def create
         product = CreateProduct.new(product_params).call
         if product.persisted?
+          ActivityLogger.log(action: "product.created", user: current_user, record: product)
           render json: ProductSerializer.new(product).as_json, status: :created
         else
           render json: { errors: product.errors.full_messages }, status: :unprocessable_entity
