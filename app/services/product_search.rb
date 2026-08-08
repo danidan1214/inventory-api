@@ -11,4 +11,8 @@ class ProductSearch
     relation = relation.low_stock if @params[:low_stock] == "true"
     relation.order(:name)
   end
+
+  def self.suggestions(term, limit: 10)
+    Product.search(term).limit(limit).pluck(:sku, :name).map { |sku, name| { sku: sku, name: name } }
+  end
 end
