@@ -12,6 +12,12 @@ class AdjustStock
   def call
     movement = StockMovement.new(attributes)
     movement.save!
+    ActivityLogger.log(
+      action: "stock.#{movement.movement_type}",
+      user: @user,
+      record: movement,
+      metadata: { product_id: @product.id, quantity: @quantity }
+    )
     movement
   rescue ActiveRecord::RecordInvalid => e
     Rails.logger.warn("Stock adjustment failed: #{e.message}")
