@@ -19,8 +19,20 @@ REST API for multi-warehouse inventory management: product catalog, suppliers, s
 | GET/POST | `/api/v1/warehouses` | List / create warehouses |
 | GET/POST | `/api/v1/stock_movements` | List / register stock movements |
 | GET | `/api/v1/alerts` | Unresolved low-stock alerts |
+| POST | `/api/v1/alerts/:id/resolve` | Resolve an alert |
 | GET | `/api/v1/reports/valuation` | Inventory valuation |
 | GET | `/api/v1/reports/low_stock` | Low-stock products |
+
+## Environment variables
+
+| Variable | Description |
+| --- | --- |
+| `DB_HOST` | PostgreSQL host |
+| `DB_USERNAME` | PostgreSQL user |
+| `DB_PASSWORD` | PostgreSQL password |
+| `DATABASE_URL` | Full database URL (production) |
+| `REDIS_URL` | Redis connection URL for Sidekiq |
+| `CORS_ORIGINS` | Comma-separated allowed origins |
 
 ## Local setup
 
@@ -45,4 +57,10 @@ curl -X POST http://localhost:3000/api/v1/stock_movements \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"product_id": 1, "warehouse_id": 1, "quantity": 25, "movement_type": "inbound"}'
+```
+
+## Running specs
+
+```bash
+bundle exec rspec
 ```
