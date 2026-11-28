@@ -11,7 +11,6 @@ class Product < ApplicationRecord
   validates :low_stock_threshold, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 
   scope :search, ->(term) { where("sku ILIKE :q OR name ILIKE :q", q: "%#{term}%") }
-  scope :low_stock, -> { joins(:stock_items).group(:id).having("SUM(stock_items.quantity) <= products.low_stock_threshold") }
   scope :by_category, ->(category_id) { where(category_id: category_id) }
 
   before_validation :normalize_sku
@@ -21,7 +20,13 @@ class Product < ApplicationRecord
   end
 
   def low_stock?
-    total_quantity <= low_stock_threshold
+    total_quantity < low_stock_threshold
+  end
+
+  def self.low_stock
+    joins(:stock_items)
+      .group(:id)
+      .having("SUM(stock_items.quantity) < products.low_stock_threshold")
   end
 
   private
