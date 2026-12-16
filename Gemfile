@@ -12,6 +12,7 @@ gem "rack-cors"
 gem "sidekiq", "~> 7.2"
 gem "redis", "~> 5.0"
 gem "bootsnap", require: false
+gem "kaminari", "~> 1.2"
 
 group :development, :test do
   gem "rspec-rails", "~> 6.1"
