@@ -4,7 +4,7 @@ class Warehouse < ApplicationRecord
 
   validates :name, presence: true
   validates :code, presence: true, uniqueness: { case_sensitive: false },
-                   format: { with: /\A[A-Z]{3}-\d{2}\z/ }
+                   format: { with: /\A[A-Z]{2,4}-\d{2}\z/ }
 
   before_validation { self.code = code.to_s.strip.upcase }
 
