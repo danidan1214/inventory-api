@@ -16,6 +16,8 @@ class Product < ApplicationRecord
   before_validation :normalize_sku
 
   def total_quantity
+    return stock_items.sum(&:quantity) if stock_items.loaded?
+
     stock_items.sum(:quantity)
   end
 
