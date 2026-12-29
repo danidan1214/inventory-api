@@ -1,5 +1,5 @@
-admin = User.create!(name: "Inventory Admin", email: "admin@inventory.local", password: "password123", role: "admin")
-manager = User.create!(name: "Ops Manager", email: "manager@inventory.local", password: "password123", role: "manager")
+User.create!(name: "Inventory Admin", email: "admin@inventory.local", password: "password123", role: "admin")
+User.create!(name: "Ops Manager", email: "manager@inventory.local", password: "password123", role: "manager")
 
 categories = %w[Electronics Hardware Packaging].map { |name| Category.create!(name: name) }
 suppliers = [

@@ -9,7 +9,7 @@ class ApplicationController < ActionController::API
   private
 
   def authenticate_user!
-    token = request.headers["Authorization"].to_s.split(" ").last
+    token = request.headers["Authorization"].to_s.split.last
     payload = JwtService.decode(token)
     @current_user = User.find(payload[:user_id])
   rescue StandardError

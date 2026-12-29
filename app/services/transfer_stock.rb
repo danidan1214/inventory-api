@@ -11,11 +11,11 @@ class TransferStock
     ActiveRecord::Base.transaction do
       AdjustStock.new(
         product: @product, warehouse: @from, user: @user,
-        quantity: @quantity, movement_type: "outbound", reference: "TRANSFER"
+        movement: { quantity: @quantity, movement_type: "outbound", reference: "TRANSFER" }
       ).call
       AdjustStock.new(
         product: @product, warehouse: @to, user: @user,
-        quantity: @quantity, movement_type: "inbound", reference: "TRANSFER"
+        movement: { quantity: @quantity, movement_type: "inbound", reference: "TRANSFER" }
       ).call
     end
   end

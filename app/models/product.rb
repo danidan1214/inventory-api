@@ -5,7 +5,7 @@ class Product < ApplicationRecord
   has_many :stock_movements, dependent: :destroy
 
   validates :sku, presence: true, uniqueness: { case_sensitive: false },
-                  format: { with: /\A[A-Z0-9\-]{4,20}\z/ }
+                  format: { with: /\A[A-Z0-9-]{4,20}\z/ }
   validates :name, presence: true, length: { maximum: 120 }
   validates :unit_price, numericality: { greater_than_or_equal_to: 0 }
   validates :low_stock_threshold, numericality: { only_integer: true, greater_than_or_equal_to: 0 }

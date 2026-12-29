@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe "Api::V1::Products", type: :request do
   let(:user) { create(:user) }
-  let(:headers) { { "Authorization" => "Bearer \#{JwtService.encode(user_id: user.id)}" } }
+  let(:headers) { { "Authorization" => "Bearer #{JwtService.encode(user_id: user.id)}" } }
   let!(:product) { create(:product) }
 
   describe "GET /api/v1/products" do
@@ -36,7 +36,7 @@ RSpec.describe "Api::V1::Products", type: :request do
 
   describe "DELETE /api/v1/products/:id" do
     it "deletes the product" do
-      delete "/api/v1/products/\#{product.id}", headers: headers
+      delete "/api/v1/products/#{product.id}", headers: headers
       expect(response).to have_http_status(:no_content)
     end
   end

@@ -10,7 +10,7 @@ RSpec.describe AdjustStock do
   it "updates stock quantity" do
     described_class.new(
       product: product, warehouse: warehouse, user: user,
-      quantity: 5, movement_type: "outbound"
+      movement: { quantity: 5, movement_type: "outbound" }
     ).call
     expect(product.total_quantity).to eq(10)
   end
@@ -19,7 +19,7 @@ RSpec.describe AdjustStock do
     expect do
       described_class.new(
         product: product, warehouse: warehouse, user: user,
-        quantity: 100, movement_type: "outbound"
+        movement: { quantity: 100, movement_type: "outbound" }
       ).call
     end.to raise_error(ActiveRecord::RecordInvalid)
   end

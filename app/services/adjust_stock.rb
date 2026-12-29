@@ -1,24 +1,21 @@
 class AdjustStock
-  def initialize(product:, warehouse:, user:, quantity:, movement_type:, reference: nil, notes: nil)
+  def initialize(product:, warehouse:, user:, movement: {})
     @product = product
     @warehouse = warehouse
     @user = user
-    @quantity = quantity.to_i
-    @movement_type = movement_type
-    @reference = reference
-    @notes = notes
+    @movement = movement.with_indifferent_access
   end
 
   def call
-    movement = StockMovement.new(attributes)
-    movement.save!
+    record = build_movement
+    record.save!
     ActivityLogger.log(
-      action: "stock.#{movement.movement_type}",
+      action: "stock.#{record.movement_type}",
       user: @user,
-      record: movement,
-      metadata: { product_id: @product.id, quantity: @quantity }
+      record: record,
+      metadata: { product_id: @product.id, quantity: @movement[:quantity].to_i }
     )
-    movement
+    record
   rescue ActiveRecord::RecordInvalid => e
     Rails.logger.warn("Stock adjustment failed: #{e.message}")
     raise
@@ -26,15 +23,15 @@ class AdjustStock
 
   private
 
-  def attributes
-    {
+  def build_movement
+    StockMovement.new(
       product: @product,
       warehouse: @warehouse,
       user: @user,
-      quantity: @quantity,
-      movement_type: @movement_type,
-      reference: @reference,
-      notes: @notes
-    }
+      quantity: @movement[:quantity].to_i,
+      movement_type: @movement[:movement_type],
+      reference: @movement[:reference],
+      notes: @movement[:notes]
+    )
   end
 end

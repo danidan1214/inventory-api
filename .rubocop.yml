@@ -1,12 +1,21 @@
 AllCops:
   NewCops: enable
   TargetRubyVersion: 3.2
+  Exclude:
+    - "db/schema.rb"
+    - "bin/**/*"
 
 Style/Documentation:
   Enabled: false
 
 Style/FrozenStringLiteralComment:
   Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+Style/StringLiteralsInInterpolation:
+  EnforcedStyle: double_quotes
 
 Metrics/MethodLength:
   Max: 20
@@ -18,3 +27,9 @@ Metrics/BlockLength:
   Exclude:
     - "spec/**/*"
     - "config/**/*"
+
+Metrics/AbcSize:
+  Max: 25
+
+Layout/LineLength:
+  Max: 130

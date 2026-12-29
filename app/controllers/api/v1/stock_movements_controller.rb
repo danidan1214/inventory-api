@@ -11,10 +11,12 @@ module Api
           product: Product.find(params[:product_id]),
           warehouse: Warehouse.find(params[:warehouse_id]),
           user: current_user,
-          quantity: params[:quantity],
-          movement_type: params[:movement_type],
-          reference: params[:reference],
-          notes: params[:notes]
+          movement: {
+            quantity: params[:quantity],
+            movement_type: params[:movement_type],
+            reference: params[:reference],
+            notes: params[:notes]
+          }
         ).call
         render json: StockMovementSerializer.new(movement).as_json, status: :created
       rescue ActiveRecord::RecordInvalid => e
